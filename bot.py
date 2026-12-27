@@ -109,6 +109,11 @@ def main():
               "".join(f"- {a}: {x['qty']:.6f} (valore {x['qty'] * data[a][0]:.2f} $), "
                       f"liquidi {x['cash']:.2f} $\n" for a, x in s["assets"].items()) +
               "\n## Ultime operazioni\n\n" + "".join(f"- {l}\n" for l in s["log"][-20:]))
+    # un punto al giorno per i grafici, piu' la situazione attuale
+    s["history"] = [h for h in s.get("history", []) if h[0] != str(now.date())]
+    s["history"].append([str(now.date()), round(s["usd"], 2), round(value, 2), round(hold, 2)])
+    s["updated"] = f"{now:%d/%m/%Y %H:%M} UTC"
+    s["prices"] = {a: data[a][0] for a in ASSETS}
     Path("REPORT.md").write_text(report)
     save()
     print(report)
