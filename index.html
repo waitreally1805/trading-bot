@@ -1,0 +1,38 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Il mio bot</title>
+<style>
+:root{--bg:#0e1a2b;--panel:#16263d;--ink:#eef4ff;--mute:#93a7c4;--up:#2ee6a6;--down:#ff6b7a;--btc:#ffb020;--spy:#4da3ff}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:20px}
+h1{font-size:3rem;margin:0;font-variant-numeric:tabular-nums}h2{font-size:1.1rem;margin:0 0 12px}
+section{background:var(--panel);border-radius:12px;padding:16px;margin-top:16px;overflow-x:auto}
+.mute{color:var(--mute)}.up{color:var(--up)}.down{color:var(--down)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;text-align:left;border-bottom:1px solid #2a3d5c}
+</style></head><body><main>
+<p class="mute" id="upd">Carico i dati…</p>
+<h1 id="val"></h1><p id="pl"></p>
+<section><h2>Andamento</h2><canvas id="line"></canvas></section>
+<section><h2>Come sono divisi i soldi</h2><div style="max-width:320px;margin:auto"><canvas id="pie"></canvas></div></section>
+<section><h2>Operazioni</h2><table id="ops"></table></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const URL_DATI="https://raw.githubusercontent.com/waitreally1805/trading-bot/main/state.json";
+const $=id=>document.getElementById(id), usd=v=>v.toLocaleString("it-IT",{style:"currency",currency:"USD"});
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+fetch(URL_DATI,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(s=>{
+ const h=s.history, last=h[h.length-1], diff=last[2]-last[1], cls=diff<0?"down":"up";
+ $("upd").textContent="Valore del portafoglio, soldi virtuali. Aggiornato il "+s.updated;
+ $("val").textContent=usd(last[2]);
+ $("pl").className=cls;
+ $("pl").textContent=(diff<0?"▼ Perdita ":"▲ Guadagno ")+usd(Math.abs(diff))+" ("+(diff/last[1]*100).toFixed(2)+"%) su "+usd(last[1])+" versati";
+ Chart.defaults.color=css("--mute");
+ const serie=(label,i,c)=>({label,data:h.map(x=>x[i]),borderColor:css(c),backgroundColor:css(c),pointRadius:h.length<2?4:0});
+ new Chart($("line"),{type:"line",data:{labels:h.map(x=>x[0]),datasets:[serie("Bot",2,"--up"),serie("Compra e tieni",3,"--btc"),serie("Versato",1,"--mute")]},options:{interaction:{mode:"index",intersect:false}}});
+ const a=Object.entries(s.assets);
+ new Chart($("pie"),{type:"doughnut",data:{labels:["SPY (azioni USA)","Bitcoin","Liquidi"],datasets:[{data:[...a.map(([k,x])=>+(x.qty*s.prices[k]).toFixed(2)),+a.reduce((t,[,x])=>t+x.cash,0).toFixed(2)],backgroundColor:[css("--spy"),css("--btc"),css("--mute")],borderWidth:0}]}});
+ const righe=s.log.slice().reverse().map(l=>{const[g,o,side,asset,q,,p]=l.split(" ");const b=side==="buy";
+  return `<tr><td>${g.split("-").reverse().join("/")} ${o}</td><td class="${b?"up":"down"}">${b?"Comprato":"Venduto"}</td><td>${asset}</td><td>${q}</td><td>${usd(parseFloat(p))}</td></tr>`});
+ $("ops").innerHTML=righe.length?"<tr><th>Quando (UTC)</th><th>Cosa</th><th>Titolo</th><th>Quantità</th><th>Prezzo</th></tr>"+righe.join(""):"<tr><td>Nessuna operazione ancora: il bot aspetta il segnale di acquisto.</td></tr>";
+}).catch(()=>$("upd").textContent="Dati non disponibili: avvia il bot da Actions, poi ricarica.");
+</script></body></html>
