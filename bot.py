@@ -105,7 +105,10 @@ def main():
               f"Versato: {s['eur']} EUR = {s['usd']:.2f} $\n\n"
               f"- Bot: {value:.2f} $ ({pct(value):+.2f}%)\n"
               f"- Compra e tieni: {hold:.2f} $ ({pct(hold):+.2f}%)\n\n"
-              "## Ultime operazioni\n\n" + "".join(f"- {l}\n" for l in s["log"][-20:]))
+              "## Cosa possiede ora\n\n" +
+              "".join(f"- {a}: {x['qty']:.6f} (valore {x['qty'] * data[a][0]:.2f} $), "
+                      f"liquidi {x['cash']:.2f} $\n" for a, x in s["assets"].items()) +
+              "\n## Ultime operazioni\n\n" + "".join(f"- {l}\n" for l in s["log"][-20:]))
     Path("REPORT.md").write_text(report)
     save()
     print(report)
