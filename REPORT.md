@@ -1,9 +1,9 @@
-# Risultati (29/12/2026 20:21 UTC)
+# Risultati (29/12/2026 21:11 UTC)
 
 Versato: 200 EUR = 213.90 $
 
 - Bot: 213.90 $ (+0.00%)
-- Compra e tieni: 208.85 $ (-2.36%)
+- Compra e tieni: 209.08 $ (-2.25%)
 
 ## Cosa possiede ora
 
