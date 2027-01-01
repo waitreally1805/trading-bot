@@ -1,14 +1,14 @@
-# Risultati (31/12/2026 23:39 UTC)
+# Risultati (01/01/2027 00:23 UTC)
 
-Versato: 200 EUR = 213.90 $
+Versato: 400 EUR = 425.60 $
 
-- Bot: 213.90 $ (+0.00%)
-- Compra e tieni: 209.62 $ (-2.00%)
+- Bot: 425.60 $ (+0.00%)
+- Compra e tieni: 421.50 $ (-0.96%)
 
 ## Cosa possiede ora
 
-- SPY: 0.000000 (valore 0.00 $), liquidi 106.95 $
-- BTC/USD: 0.000000 (valore 0.00 $), liquidi 106.95 $
+- SPY: 0.000000 (valore 0.00 $), liquidi 212.80 $
+- BTC/USD: 0.000000 (valore 0.00 $), liquidi 212.80 $
 
 ## Ultime operazioni
 
