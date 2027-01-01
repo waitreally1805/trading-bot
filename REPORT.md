@@ -1,9 +1,9 @@
-# Risultati (01/01/2027 11:35 UTC)
+# Risultati (01/01/2027 12:23 UTC)
 
 Versato: 400 EUR = 425.60 $
 
 - Bot: 425.60 $ (+0.00%)
-- Compra e tieni: 421.77 $ (-0.90%)
+- Compra e tieni: 421.38 $ (-0.99%)
 
 ## Cosa possiede ora
 
